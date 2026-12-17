@@ -1,0 +1,21 @@
+#!/usr/bin/gnuplot -persist
+# Графік пропускної здатності TCP за результатами iperf (усі tcp_*.txt у каталозі)
+set terminal pngcairo size 1000,520 font "DejaVu Sans,11"
+set output "mtbf_tcp.png"
+set termoption noenhanced
+set title "MTBF-тест: пропускна здатність TCP (iperf, 30 с)"
+set xlabel "Time, sec"
+set ylabel "Gbit/sec"
+set grid
+set key outside right
+set yrange [0:*]
+set datafile missing "NaN"
+# Формат iperf 2.1.x: "[ 1] 0.0000-1.0000 sec 1.69 GBytes 14.5 Gbits/sec" -> швидкість у 7-й колонці
+files = system("ls -1 tcp_*.txt")
+phone(f) = substr(f, 5, strlen(f) - 4)
+plot \
+ for [file in files] file \
+ using ($0+1):7 \
+ every ::6::35 \
+ title phone(file) \
+ with lines lw 2

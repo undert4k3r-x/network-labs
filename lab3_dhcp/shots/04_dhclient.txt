@@ -1,0 +1,27 @@
+#title: Крок 6. PC2: sudo dhclient -v enp3s0
+[PC2]$ ifconfig enp3s0   (до отримання адреси)
+enp3s0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+        ether 82:a0:e0:de:06:c2  txqueuelen 1000  (Ethernet)
+[PC2]$ sudo dhclient -v enp3s0
+DHCPDISCOVER on enp3s0 to 255.255.255.255 port 67 interval 3 (xid=0x731dad2c)
+DHCPOFFER of 10.0.0.10 from 10.0.0.1
+DHCPREQUEST for 10.0.0.10 on enp3s0 to 255.255.255.255 port 67 (xid=0x2cad1d73)
+DHCPACK of 10.0.0.10 from 10.0.0.1 (xid=0x731dad2c)
+bound to 10.0.0.10 -- renewal in 282 seconds.
+[PC2]$ ifconfig enp3s0   (після)
+enp3s0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+        inet 10.0.0.10  netmask 255.0.0.0  broadcast 10.255.255.255
+        ether 82:a0:e0:de:06:c2  txqueuelen 1000  (Ethernet)
+[PC2]$ route -n
+Kernel IP routing table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+0.0.0.0         10.0.0.1        0.0.0.0         UG    0      0        0 enp3s0
+10.0.0.0        0.0.0.0         255.0.0.0       U     0      0        0 enp3s0
+[PC2]$ cat /etc/resolv.conf
+search mydomain.example
+nameserver 192.168.1.1
+nameserver 8.8.8.8
+[PC2]$ ping -c 2 10.0.0.1
+64 bytes from 10.0.0.1: icmp_seq=1 ttl=64 time=0.061 ms
+64 bytes from 10.0.0.1: icmp_seq=2 ttl=64 time=0.074 ms
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms

@@ -1,0 +1,19 @@
+#title: Тест, негативний кейс 2: неправильний пароль SSH (IPERF_SSH_PASSWORD=wrong)
+[PC2]$ IPERF_SSH_PASSWORD=wrong pytest --tb=line iperf_test.py
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: /home/claude/labs/lab8_part2
+configfile: pytest.ini
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 2 items
+iperf_test.py::TestSuite::test_iperf3_client_connection ERROR            [ 50%]
+iperf_test.py::TestSuite::test_iperf3_server_started_without_errors ERROR [100%]
+==================================== ERRORS ====================================
+__________ ERROR at setup of TestSuite.test_iperf3_client_connection ___________
+E   paramiko.ssh_exception.AuthenticationException: Authentication failed.
+____ ERROR at setup of TestSuite.test_iperf3_server_started_without_errors _____
+E   paramiko.ssh_exception.AuthenticationException: Authentication failed.
+=========================== short test summary info ============================
+ERROR iperf_test.py::TestSuite::test_iperf3_client_connection - paramiko.ssh_...
+ERROR iperf_test.py::TestSuite::test_iperf3_server_started_without_errors - p...
+============================== 2 errors in 0.17s ===============================

@@ -1,0 +1,7 @@
+#title: TC-ARP-03. Видалення статичного запису: ARP знову працює
+[PC1]$ arp -an
+(запису немає)
+[PC1]$ ping -c 1 192.168.10.2
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+[PC1]$ arp -an
+? (192.168.10.2) at 0a:40:14:d5:73:5e [ether] on enp3s0

@@ -1,0 +1,24 @@
+#title: Wireshark/tshark: DHCP Release і повторний DORA
+$ tshark -r renew.pcap -Y "bootp" -t r
+    3   1.524669    10.0.0.10 → 10.0.0.1     DHCP 342 DHCP Release  - Transaction ID 0x41f0d75a
+    4   1.576437      0.0.0.0 → 255.255.255.255 DHCP 342 DHCP Discover - Transaction ID 0x2771941b
+    5   1.576582     10.0.0.1 → 10.0.0.10    DHCP 344 DHCP Offer    - Transaction ID 0x2771941b
+    6   1.576723      0.0.0.0 → 255.255.255.255 DHCP 342 DHCP Request  - Transaction ID 0x2771941b
+    7   1.576958     10.0.0.1 → 10.0.0.10    DHCP 344 DHCP ACK      - Transaction ID 0x2771941b
+
+$ cat /var/lib/dhcp/dhcpd.leases   (кількість записів: 3)
+lease 10.0.0.10 {
+  starts 3 2026/12/09 16:48:25;
+  ends 3 2026/12/09 16:58:25;
+  binding state active;
+  hardware ethernet 82:a0:e0:de:06:c2;
+lease 10.0.0.10 {
+  starts 3 2026/12/09 16:48:25;
+  ends 3 2026/12/09 16:48:32;
+  binding state free;
+  hardware ethernet 82:a0:e0:de:06:c2;
+lease 10.0.0.10 {
+  starts 3 2026/12/09 16:48:32;
+  ends 3 2026/12/09 16:58:32;
+  binding state active;
+  hardware ethernet 82:a0:e0:de:06:c2;

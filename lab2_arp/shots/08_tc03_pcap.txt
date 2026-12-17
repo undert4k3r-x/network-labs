@@ -1,0 +1,13 @@
+#title: TC-ARP-03. Wireshark/tshark: ARP Request від PC1 відсутні, ICMP йде одразу
+$ tshark -r tc03.pcap -Y "arp || icmp" -t r
+    1   0.000000 192.168.10.1 → 192.168.10.2 ICMP 98 Echo (ping) request  id=0x1b9d, seq=1/256, ttl=64
+    2   0.000036 0a:40:14:d5:73:5e → Broadcast    ARP 42 Who has 192.168.10.1? Tell 192.168.10.2
+    3   0.000041 ae:b4:58:93:13:4b → 0a:40:14:d5:73:5e ARP 42 192.168.10.1 is at ae:b4:58:93:13:4b
+    4   0.000044 192.168.10.2 → 192.168.10.1 ICMP 98 Echo (ping) reply    id=0x1b9d, seq=1/256, ttl=64 (request in 1)
+    5   1.009933 192.168.10.1 → 192.168.10.2 ICMP 98 Echo (ping) request  id=0x1b9d, seq=2/512, ttl=64
+    6   1.009959 192.168.10.2 → 192.168.10.1 ICMP 98 Echo (ping) reply    id=0x1b9d, seq=2/512, ttl=64 (request in 5)
+    7   2.033976 192.168.10.1 → 192.168.10.2 ICMP 98 Echo (ping) request  id=0x1b9d, seq=3/768, ttl=64
+    8   2.034008 192.168.10.2 → 192.168.10.1 ICMP 98 Echo (ping) reply    id=0x1b9d, seq=3/768, ttl=64 (request in 7)
+
+ARP-запитів від PC1 (ae:b4:58:93:13:4b): 0
+ARP-запитів від PC2 (0a:40:14:d5:73:5e): 1   (PC2 не має запису про PC1)

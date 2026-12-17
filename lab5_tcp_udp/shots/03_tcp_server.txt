@@ -1,0 +1,9 @@
+#title: Крок 3. TCP: вивід iperf-сервера на PC1 (iperf -s)
+[PC1]$ iperf -s
+------------------------------------------------------------
+Server listening on TCP port 5001
+TCP window size:  128 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.1 port 5001 connected with 10.0.0.2 port 45466 (icwnd/mss/irtt=14/1448/36)
+[ ID] Interval       Transfer     Bandwidth
+[  1] 0.0000-10.0005 sec  17.5 GBytes  15.0 Gbits/sec

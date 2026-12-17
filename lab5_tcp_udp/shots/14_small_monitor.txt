@@ -1,0 +1,32 @@
+#title: Навантаження UDP (small): моніторинг CPU, пам'яті, ping і HTTP кожні 30 с (фрагмент)
+=== t=30 c ===
+%Cpu(s): 4.8 us, 38.1 sy, 0.0 ni, 28.6 id, 0.0 wa, 0.0 hi, 23.8 si, 4.8 st 
+MiB Mem : 8023.7 total, 7229.3 free, 436.3 used, 587.6 buff/cache 
+ping роутера з PC1: rtt min/avg/max/mdev = 0.034/0.037/0.042/0.003 ms
+HTTP роутера з PC1 (curl): код 200, 0.000906 c
+
+=== t=60 c ===
+%Cpu(s): 9.5 us, 42.9 sy, 0.0 ni, 28.6 id, 0.0 wa, 0.0 hi, 19.0 si, 0.0 st 
+MiB Mem : 8023.7 total, 7207.8 free, 457.1 used, 588.2 buff/cache 
+ping роутера з PC1: rtt min/avg/max/mdev = 0.022/0.027/0.032/0.004 ms
+HTTP роутера з PC1 (curl): код 200, 0.000772 c
+
+=== t=90 c ===
+%Cpu(s): 9.5 us, 38.1 sy, 0.0 ni, 19.0 id, 0.0 wa, 0.0 hi, 28.6 si, 4.8 st 
+MiB Mem : 8023.7 total, 7200.5 free, 446.2 used, 606.7 buff/cache 
+ping роутера з PC1: rtt min/avg/max/mdev = 0.023/0.026/0.029/0.002 ms
+HTTP роутера з PC1 (curl): код 200, 0.000826 c
+
+...
+
+=== t=330 c ===
+%Cpu(s): 5.3 us, 47.4 sy, 0.0 ni, 26.3 id, 0.0 wa, 0.0 hi, 21.1 si, 0.0 st 
+MiB Mem : 8023.7 total, 7193.6 free, 443.6 used, 616.6 buff/cache 
+ping роутера з PC1: rtt min/avg/max/mdev = 0.017/0.036/0.049/0.013 ms
+HTTP роутера з PC1 (curl): код 200, 0.000967 c
+
+=== t=360 c ===
+%Cpu(s): 0.0 us, 4.8 sy, 0.0 ni, 95.2 id, 0.0 wa, 0.0 hi, 0.0 si, 0.0 st 
+MiB Mem : 8023.7 total, 7668.2 free, 400.3 used, 160.2 buff/cache 
+ping роутера з PC1: rtt min/avg/max/mdev = 0.044/0.077/0.098/0.023 ms
+HTTP роутера з PC1 (curl): код 200, 0.001858 c

@@ -1,0 +1,31 @@
+#title: DHCP Offer: деталі пакета (поле Your (client) IP address)
+$ tshark -r dora.pcap -Y "dhcp.option.dhcp == 2" -V   (скорочено)
+Ethernet II, Src: 06:19:56:91:b1:ff (06:19:56:91:b1:ff), Dst: 82:a0:e0:de:06:c2 (82:a0:e0:de:06:c2)
+Source: 06:19:56:91:b1:ff (06:19:56:91:b1:ff)
+Internet Protocol Version 4, Src: 10.0.0.1, Dst: 10.0.0.10
+Source Address: 10.0.0.1
+Destination Address: 10.0.0.10
+User Datagram Protocol, Src Port: 67, Dst Port: 68
+Source Port: 67
+Destination Port: 68
+Dynamic Host Configuration Protocol (Offer)
+Message type: Boot Reply (2)
+Hardware type: Ethernet (0x01)
+Transaction ID: 0x731dad2c
+Client IP address: 0.0.0.0
+Your (client) IP address: 10.0.0.10
+Next server IP address: 10.0.0.1
+Client MAC address: 82:a0:e0:de:06:c2 (82:a0:e0:de:06:c2)
+Option: (53) DHCP Message Type (Offer)
+Option: (54) DHCP Server Identifier (10.0.0.1)
+DHCP Server Identifier: 10.0.0.1
+Option: (51) IP Address Lease Time
+IP Address Lease Time: 10 minutes (600)
+Option: (1) Subnet Mask (255.0.0.0)
+Subnet Mask: 255.0.0.0
+Option: (3) Router
+Router: 10.0.0.1
+Domain Name: mydomain.example
+Option: (6) Domain Name Server
+Domain Name Server: 192.168.1.1
+Domain Name Server: 8.8.8.8

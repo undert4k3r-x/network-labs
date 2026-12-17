@@ -1,0 +1,16 @@
+#title: Troubleshooting 1. Локальний зв'язок PC1 <-> PC2 та ARP
+[PC1]$ ping -c 2 10.0.0.10
+64 bytes from 10.0.0.10: icmp_seq=1 ttl=64 time=0.120 ms
+64 bytes from 10.0.0.10: icmp_seq=2 ttl=64 time=0.091 ms
+2 packets transmitted, 2 received, 0% packet loss, time 1014ms
+[PC2]$ ping -c 2 10.0.0.1
+64 bytes from 10.0.0.1: icmp_seq=1 ttl=64 time=0.074 ms
+64 bytes from 10.0.0.1: icmp_seq=2 ttl=64 time=0.084 ms
+2 packets transmitted, 2 received, 0% packet loss, time 1020ms
+[PC1]$ arp -n
+Address                  HWtype  HWaddress           Flags Mask            Iface
+10.0.0.10                ether   be:ee:ea:ac:3c:bd   C                     enp3s0
+192.168.1.1              ether   52:75:fa:3c:15:6b   C                     wlp2s0
+[PC2]$ arp -n
+Address                  HWtype  HWaddress           Flags Mask            Iface
+10.0.0.1                 ether   32:ce:b3:db:c9:e6   C                     enp3s0

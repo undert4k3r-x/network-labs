@@ -1,0 +1,12 @@
+#title: Wireshark/tshark: повний життєвий цикл TCP-з'єднання (iperf -c 10.0.0.1 -n 100K)
+$ tshark -r tcp_flags.pcap -Y "tcp.flags.syn==1 || tcp.flags.fin==1 || tcp.flags.reset==1 || frame.number<=3" -t r
+    1   0.000000     10.0.0.2 → 10.0.0.1     TCP 74 44578 → 5001 [SYN] Seq=0 Win=64240 Len=0 MSS=1460 SACK_PERM TSval=3295989256 TSecr=0 WS=1024
+    2   0.000020     10.0.0.1 → 10.0.0.2     TCP 74 5001 → 44578 [SYN, ACK] Seq=0 Ack=1 Win=65160 Len=0 MSS=1460 SACK_PERM TSval=1999866363 TSecr=3295989256 WS=1024
+    3   0.000034     10.0.0.2 → 10.0.0.1     TCP 66 44578 → 5001 [ACK] Seq=1 Ack=1 Win=64512 Len=0 TSval=3295989256 TSecr=1999866363
+   16   0.004901     10.0.0.2 → 10.0.0.1     TCP 27110 44578 → 5001 [FIN, PSH, ACK] Seq=75357 Ack=29 Win=64512 Len=27044 TSval=3295989261 TSecr=1999866367
+   18   0.020979     10.0.0.1 → 10.0.0.2     TCP 66 5001 → 44578 [FIN, ACK] Seq=29 Ack=102402 Win=95232 Len=0 TSval=1999866384 TSecr=3295989260
+$ tshark -r tcp_flags.pcap -Y tcp | tail -4   (завершення: FIN-ACK в обидва боки)
+   16   0.004901     10.0.0.2 → 10.0.0.1     TCP 27110 44578 → 5001 [FIN, PSH, ACK] Seq=75357 Ack=29 Win=64512 Len=27044 TSval=3295989261 TSecr=1999866367
+   17   0.004916     10.0.0.1 → 10.0.0.2     TCP 66 5001 → 44578 [ACK] Seq=29 Ack=102402 Win=95232 Len=0 TSval=1999866368 TSecr=3295989260
+   18   0.020979     10.0.0.1 → 10.0.0.2     TCP 66 5001 → 44578 [FIN, ACK] Seq=29 Ack=102402 Win=95232 Len=0 TSval=1999866384 TSecr=3295989260
+   19   0.021023     10.0.0.2 → 10.0.0.1     TCP 66 44578 → 5001 [ACK] Seq=102402 Ack=30 Win=64512 Len=0 TSval=3295989277 TSecr=1999866384

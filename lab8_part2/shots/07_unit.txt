@@ -1,0 +1,11 @@
+#title: Модульні тести парсера: pytest -v test_parser_unit.py
+$ pytest test_parser_unit.py
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: /home/claude/labs/lab8_part2
+configfile: pytest.ini
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 2 items
+test_parser_unit.py::test_only_interval_lines_are_parsed PASSED          [ 50%]
+test_parser_unit.py::test_units_are_normalized PASSED                    [100%]
+============================== 2 passed in 0.00s ===============================

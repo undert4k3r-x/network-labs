@@ -1,0 +1,12 @@
+#title: Wireshark/tshark: інтерфейс wlp2s0 (до роутера) - адреса джерела 192.168.1.2 (після NAT)
+$ tshark -r nat_outside.pcap -Y "(dns && dns.qry.type != 12) || icmp" -t r
+    1   0.000000  192.168.1.2 → 192.168.1.1  DNS 70 Standard query 0xe8a6 A google.com
+    2   0.000026  192.168.1.2 → 192.168.1.1  DNS 70 Standard query 0xe0a5 AAAA google.com
+    3   0.000106  192.168.1.1 → 192.168.1.2  DNS 86 Standard query response 0xe8a6 A google.com A 93.184.216.34
+    4   0.000153  192.168.1.1 → 192.168.1.2  DNS 70 Standard query response 0xe0a5 Refused AAAA google.com
+    5   0.000223  192.168.1.2 → 93.184.216.34 ICMP 98 Echo (ping) request  id=0x0ec3, seq=1/256, ttl=63
+    6   0.000231 93.184.216.34 → 192.168.1.2  ICMP 98 Echo (ping) reply    id=0x0ec3, seq=1/256, ttl=64 (request in 5)
+   15   1.021243  192.168.1.2 → 93.184.216.34 ICMP 98 Echo (ping) request  id=0x0ec3, seq=2/512, ttl=63
+   16   1.021256 93.184.216.34 → 192.168.1.2  ICMP 98 Echo (ping) reply    id=0x0ec3, seq=2/512, ttl=64 (request in 15)
+   17   2.045250  192.168.1.2 → 93.184.216.34 ICMP 98 Echo (ping) request  id=0x0ec3, seq=3/768, ttl=63
+   18   2.045263 93.184.216.34 → 192.168.1.2  ICMP 98 Echo (ping) reply    id=0x0ec3, seq=3/768, ttl=64 (request in 17)

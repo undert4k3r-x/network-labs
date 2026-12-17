@@ -1,0 +1,8 @@
+#title: Крок 5. PC2: sudo dhclient -v enp3s0
+[PC2]$ sudo dhclient -v enp3s0
+Internet Systems Consortium DHCP Client 4.4.3-P1
+DHCPDISCOVER on enp3s0 to 255.255.255.255 port 67 interval 3 (xid=0x94e95b0b)
+DHCPOFFER of 10.0.0.10 from 10.0.0.1
+DHCPREQUEST for 10.0.0.10 on enp3s0 to 255.255.255.255 port 67 (xid=0xb5be994)
+DHCPACK of 10.0.0.10 from 10.0.0.1 (xid=0x94e95b0b)
+bound to 10.0.0.10 -- renewal in 227 seconds.

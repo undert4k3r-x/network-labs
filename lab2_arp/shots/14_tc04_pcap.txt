@@ -1,0 +1,5 @@
+#title: TC-ARP-04. Wireshark/tshark: повторні ARP Request без відповіді
+$ tshark -r tc04.pcap -Y arp -t r
+    1   0.000000 ae:b4:58:93:13:4b → Broadcast    ARP 42 Who has 192.168.10.222? Tell 192.168.10.1
+    2   1.003106 ae:b4:58:93:13:4b → Broadcast    ARP 42 Who has 192.168.10.222? Tell 192.168.10.1
+    3   2.031094 ae:b4:58:93:13:4b → Broadcast    ARP 42 Who has 192.168.10.222? Tell 192.168.10.1

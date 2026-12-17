@@ -1,0 +1,12 @@
+#title: Крок 1. Встановлення iperf та адреси вузлів
+$ sudo apt install iperf
+$ iperf --version
+iperf version 2.1.9 (14 March 2023) pthreads
+[PC1 - сервер]$ ifconfig enp3s0 | grep inet
+        inet 10.0.0.1  netmask 255.0.0.0  broadcast 10.255.255.255
+[PC2 - клієнт]$ ifconfig enp3s0 | grep inet
+        inet 10.0.0.2  netmask 255.0.0.0  broadcast 10.255.255.255
+[PC2]$ ping -c 2 10.0.0.1
+64 bytes from 10.0.0.1: icmp_seq=1 ttl=64 time=0.070 ms
+64 bytes from 10.0.0.1: icmp_seq=2 ttl=64 time=0.053 ms
+2 packets transmitted, 2 received, 0% packet loss, time 1005ms

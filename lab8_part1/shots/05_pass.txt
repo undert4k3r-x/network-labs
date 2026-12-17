@@ -1,0 +1,16 @@
+#title: Автоматизований тест, позитивний кейс: python3 iperf_client.py 10.0.0.1
+[PC2]$ python3 iperf_client.py 10.0.0.1
+Критерій: Transfer > 2.0 МБайт та Bitrate > 20.0 Мбіт/с
+{'Interval': '0.00-1.00', 'Transfer': 1670.0, 'Bitrate': 14300.0, 'Retr': 1234.0, 'Cwnd': 2120.0}
+{'Interval': '1.00-2.00', 'Transfer': 1700.0, 'Bitrate': 14600.0, 'Retr': 693.0, 'Cwnd': 385.0}
+{'Interval': '2.00-3.00', 'Transfer': 1630.0, 'Bitrate': 14000.0, 'Retr': 1148.0, 'Cwnd': 1060.0}
+{'Interval': '3.00-4.00', 'Transfer': 1540.0, 'Bitrate': 13300.0, 'Retr': 180.0, 'Cwnd': 956.0}
+{'Interval': '4.00-5.00', 'Transfer': 1580.0, 'Bitrate': 13600.0, 'Retr': 1974.0, 'Cwnd': 2240.0}
+{'Interval': '5.00-6.00', 'Transfer': 1570.0, 'Bitrate': 13500.0, 'Retr': 1577.0, 'Cwnd': 891.0}
+{'Interval': '6.00-7.00', 'Transfer': 1340.0, 'Bitrate': 11500.0, 'Retr': 991.0, 'Cwnd': 1018.0}
+{'Interval': '7.00-8.00', 'Transfer': 1530.0, 'Bitrate': 13200.0, 'Retr': 2647.0, 'Cwnd': 1310.0}
+{'Interval': '8.00-9.00', 'Transfer': 1740.0, 'Bitrate': 14900.0, 'Retr': 424.0, 'Cwnd': 2800.0}
+{'Interval': '9.00-10.00', 'Transfer': 1740.0, 'Bitrate': 14900.0, 'Retr': 1166.0, 'Cwnd': 322.0}
+Інтервалів розпізнано: 10
+TEST PASSED
+[код завершення: 0]

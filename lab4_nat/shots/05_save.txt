@@ -1,0 +1,20 @@
+#title: Крок 5. Збереження правил (iptables-save) і автозавантаження
+$ sudo iptables-save > /etc/iptables.rules
+$ cat /etc/iptables.rules
+*nat
+:PREROUTING ACCEPT [0:0]
+:INPUT ACCEPT [0:0]
+:OUTPUT ACCEPT [0:0]
+:POSTROUTING ACCEPT [0:0]
+-A POSTROUTING -s 10.0.0.0/24 -o wlp2s0 -j MASQUERADE
+COMMIT
+$ tail -1 /etc/network/interfaces
+post-up iptables-restore < /etc/iptables.rules
+--- перевірка відновлення: очищаємо nat та завантажуємо правила з файлу ---
+$ sudo iptables -t nat -F ; sudo iptables-restore < /etc/iptables.rules
+$ sudo iptables -t nat -S
+-P PREROUTING ACCEPT
+-P INPUT ACCEPT
+-P OUTPUT ACCEPT
+-P POSTROUTING ACCEPT
+-A POSTROUTING -s 10.0.0.0/24 -o wlp2s0 -j MASQUERADE

@@ -1,0 +1,19 @@
+#title: Середовище та структура проєкту
+$ python3 --version; pytest --version; python3 -c "import paramiko; print(paramiko.__version__)"
+Python 3.13.18
+pytest 9.1.1
+paramiko 5.1.0
+$ ls
+conftest.py
+iperf_test.py
+parser.py
+pytest.ini
+test_parser_unit.py
+[PC1 - сервер]$ ifconfig enp3s0 | grep "inet "
+        inet 10.0.0.1  netmask 255.0.0.0  broadcast 10.255.255.255
+[PC2 - клієнт]$ ifconfig enp3s0 | grep "inet "
+        inet 10.0.0.2  netmask 255.0.0.0  broadcast 10.255.255.255
+[PC1]$ ss -tlnp | grep :22   (sshd слухає)
+LISTEN 10.0.0.1:22 users:(("sshd",pid=7624,fd=3))
+[PC2]$ ssh labtester@10.0.0.1 hostname   (перевірка ssh-доступу, пароль із фікстури)
+labtester

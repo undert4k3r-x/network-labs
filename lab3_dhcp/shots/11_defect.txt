@@ -1,0 +1,28 @@
+#title: DEFECT-DHCP-01. Конфіг без параметра range
+[PC1]$ cat /etc/dhcp/dhcpd.conf
+default-lease-time 600;
+max-lease-time 7200;
+option subnet-mask 255.0.0.0;
+option broadcast-address 10.255.255.255;
+option routers 10.0.0.1;
+option domain-name-servers 192.168.1.1, 8.8.8.8;
+option domain-name "mydomain.example";
+subnet 10.0.0.0 netmask 255.0.0.0 {
+}
+[PC1]$ sudo dhcpd -t -cf /etc/dhcp/dhcpd.conf
+Config file: /etc/dhcp/dhcpd.conf
+Database file: /var/lib/dhcp/dhcpd.leases
+PID file: /var/run/dhcpd.pid
+(код повернення: 0) - синтаксичних помилок немає
+[PC1]$ pgrep -a dhcpd   (процес працює)
+2565 dhcpd -4 -f -d -cf /etc/dhcp/dhcpd.conf -lf /var/lib/dhcp/dhcpd.leases -pf /tmp/dhcpd.pid enp3s0
+[PC2]$ sudo timeout 15 dhclient -v enp3s0
+DHCPDISCOVER on enp3s0 to 255.255.255.255 port 67 interval 3 (xid=0x8dc90f2f)
+DHCPDISCOVER on enp3s0 to 255.255.255.255 port 67 interval 4 (xid=0x8dc90f2f)
+DHCPDISCOVER on enp3s0 to 255.255.255.255 port 67 interval 11 (xid=0x8dc90f2f)
+[PC2]$ ifconfig enp3s0
+enp3s0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+        ether 82:a0:e0:de:06:c2  txqueuelen 1000  (Ethernet)
+[PC1]$ журнал dhcpd (/tmp/dhcpd.log)
+3 DHCPDISCOVER from 82:a0:e0:de:06:c2 via enp3s0: network 10.0.0.0/8: no free leases
+1 Internet Systems Consortium DHCP Server 4.4.3-P1

@@ -1,0 +1,12 @@
+#title: Wireshark/tshark: ARP-запит і ARP-відповідь, далі ICMP (фільтр arp || icmp)
+$ tshark -r base.pcap -Y "arp || icmp" -t r
+    1   0.000000 ae:b4:58:93:13:4b → Broadcast    ARP 42 Who has 192.168.10.2? Tell 192.168.10.1
+    2   0.000014 0a:40:14:d5:73:5e → ae:b4:58:93:13:4b ARP 42 192.168.10.2 is at 0a:40:14:d5:73:5e
+    3   0.000017 192.168.10.1 → 192.168.10.2 ICMP 98 Echo (ping) request  id=0x1b55, seq=1/256, ttl=64
+    4   0.000030 192.168.10.2 → 192.168.10.1 ICMP 98 Echo (ping) reply    id=0x1b55, seq=1/256, ttl=64 (request in 3)
+    5   1.029832 192.168.10.1 → 192.168.10.2 ICMP 98 Echo (ping) request  id=0x1b55, seq=2/512, ttl=64
+    6   1.029869 192.168.10.2 → 192.168.10.1 ICMP 98 Echo (ping) reply    id=0x1b55, seq=2/512, ttl=64 (request in 5)
+    7   2.053716 192.168.10.1 → 192.168.10.2 ICMP 98 Echo (ping) request  id=0x1b55, seq=3/768, ttl=64
+    8   2.053753 192.168.10.2 → 192.168.10.1 ICMP 98 Echo (ping) reply    id=0x1b55, seq=3/768, ttl=64 (request in 7)
+    9   2.982911 0a:40:14:d5:73:5e → ae:b4:58:93:13:4b ARP 42 Who has 192.168.10.1? Tell 192.168.10.2
+   10   2.982922 ae:b4:58:93:13:4b → 0a:40:14:d5:73:5e ARP 42 192.168.10.1 is at ae:b4:58:93:13:4b

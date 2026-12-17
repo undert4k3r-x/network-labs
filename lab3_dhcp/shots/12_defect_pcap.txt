@@ -1,0 +1,7 @@
+#title: Wireshark/tshark: у трафіку лише DHCP Discover, відповіді Offer немає
+$ tshark -r defect.pcap -Y "bootp" -t r
+    1   0.000000      0.0.0.0 → 255.255.255.255 DHCP 342 DHCP Discover - Transaction ID 0x8dc90f2f
+    2   2.354148      0.0.0.0 → 255.255.255.255 DHCP 342 DHCP Discover - Transaction ID 0x8dc90f2f
+    3   7.235444      0.0.0.0 → 255.255.255.255 DHCP 342 DHCP Discover - Transaction ID 0x8dc90f2f
+Кількість DHCP Offer: 0
+Кількість DHCP Discover: 3

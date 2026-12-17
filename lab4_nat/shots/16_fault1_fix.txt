@@ -1,0 +1,12 @@
+#title: Несправність 1: Wireshark - пакети йдуть назовні з приватною адресою 10.0.0.10, відповіді немає
+$ tshark -r fault1_out.pcap -Y icmp -t r   (інтерфейс wlp2s0)
+    1   0.000000    10.0.0.10 → 8.8.8.8      ICMP 98 Echo (ping) request  id=0x0f01, seq=1/256, ttl=63
+    4   1.016744    10.0.0.10 → 8.8.8.8      ICMP 98 Echo (ping) request  id=0x0f01, seq=2/512, ttl=63
+    5   2.040839    10.0.0.10 → 8.8.8.8      ICMP 98 Echo (ping) request  id=0x0f01, seq=3/768, ttl=63
+=> адреса джерела не замінена (10.0.0.10), роутер не знає зворотного маршруту до 10.0.0.0/8
+--- усунення: додаємо правило MASQUERADE ---
+[PC1]$ sudo iptables -t nat -A POSTROUTING -o wlp2s0 -s 10.0.0.0/24 -j MASQUERADE
+[PC2]$ ping -c 2 8.8.8.8
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=63 time=0.049 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=63 time=0.068 ms
+2 packets transmitted, 2 received, 0% packet loss, time 1022ms

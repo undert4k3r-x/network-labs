@@ -1,0 +1,6 @@
+#title: Wireshark/tshark: фільтр bootp (DHCP) - послідовність DORA
+$ tshark -r dora.pcap -Y "bootp" -t r
+    1   0.000000      0.0.0.0 → 255.255.255.255 DHCP 342 DHCP Discover - Transaction ID 0x731dad2c
+    3   1.001471     10.0.0.1 → 10.0.0.10    DHCP 344 DHCP Offer    - Transaction ID 0x731dad2c
+    4   1.001823      0.0.0.0 → 255.255.255.255 DHCP 342 DHCP Request  - Transaction ID 0x731dad2c
+    5   1.002256     10.0.0.1 → 10.0.0.10    DHCP 344 DHCP ACK      - Transaction ID 0x731dad2c

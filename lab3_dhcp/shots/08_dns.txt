@@ -1,0 +1,9 @@
+#title: Як дізнатися DNS-сервер: фільтр dns у Wireshark/tshark
+[PC1]$ curl http://example.com/    (відкриття сайту)
+$ tshark -r dns.pcap -Y "dns" -t r
+    3   0.000018  192.168.1.2 → 192.168.1.1  DNS 71 Standard query 0x3843 A example.com
+    4   0.000127  192.168.1.1 → 192.168.1.2  DNS 87 Standard query response 0x3843 A example.com A 93.184.216.34
+
+$ tshark -r dns.pcap -Y "dns.flags.response==0" -T fields -e ip.dst -e dns.qry.name
+192.168.1.1	example.com
+=> DNS-сервер: 192.168.1.1 (option domain-name-servers)

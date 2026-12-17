@@ -1,0 +1,13 @@
+#title: Навантаження UDP (малі пакети: -l 1000 -b 3G, 360 с): клієнт PC2
+# iperf -c 10.0.0.1 -i 1 -t 360 -b 3G -l 1000 -u
+# старт: 2026-12-09 19:14:01
+...
+[  1] 0.0000-1.0000 sec   305 MBytes  2.56 Gbits/sec
+[  1] 1.0000-2.0000 sec   362 MBytes  3.04 Gbits/sec
+...
+[  1] 0.0000-360.0000 sec   129 GBytes  3.07 Gbits/sec
+[  1] Sent 138337487 datagrams
+[  1] Server Report:
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-360.0000 sec   113 GBytes  2.69 Gbits/sec   0.000 ms 17240359/138337486 (12%)
+# завершення: 2026-12-09 19:20:01

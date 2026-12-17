@@ -1,0 +1,21 @@
+#title: Крок 7. Wireshark/tshark: протокол UDP
+$ tshark -r udp_test.pcap -Y "udp" -t r   (перші 8 пакетів)
+    1   0.000000     10.0.0.2 → 10.0.0.1     UDP 1512 46410 → 5001 Len=1470
+    2   0.011356     10.0.0.2 → 10.0.0.1     UDP 1512 46410 → 5001 Len=1470
+    3   0.011398     10.0.0.2 → 10.0.0.1     UDP 1512 46410 → 5001 Len=1470
+    4   0.022602     10.0.0.2 → 10.0.0.1     UDP 1512 46410 → 5001 Len=1470
+    5   0.033810     10.0.0.2 → 10.0.0.1     UDP 1512 46410 → 5001 Len=1470
+    6   0.045064     10.0.0.2 → 10.0.0.1     UDP 1512 46410 → 5001 Len=1470
+    7   0.056251     10.0.0.2 → 10.0.0.1     UDP 1512 46410 → 5001 Len=1470
+    8   0.067458     10.0.0.2 → 10.0.0.1     UDP 1512 46410 → 5001 Len=1470
+
+$ tshark -r udp_test.pcap -Y "udp" | wc -l
+896 UDP-пакетів
+
+$ tshark -r udp_test.pcap -Y "frame.number==2" -V   (заголовок UDP)
+Frame Length: 1512 bytes (12096 bits)
+Capture Length: 128 bytes (1024 bits)
+.... 0101 = Header Length: 20 bytes (5)
+Total Length: 1498
+Header Checksum: 0x1e0f [validation disabled]
+User Datagram Protocol, Src Port: 46410, Dst Port: 5001

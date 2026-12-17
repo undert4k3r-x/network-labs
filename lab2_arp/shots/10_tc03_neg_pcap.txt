@@ -1,0 +1,5 @@
+#title: TC-ARP-03. Wireshark/tshark: кадри йдуть на хибну MAC-адресу, відповіді немає
+$ tshark -r tc03b.pcap -t r
+    1   0.000000 192.168.10.1 → 192.168.10.2 ICMP 98 Echo (ping) request  id=0x1bc1, seq=1/256, ttl=64
+    2   1.000571 192.168.10.1 → 192.168.10.2 ICMP 98 Echo (ping) request  id=0x1bc1, seq=2/512, ttl=64
+    3   2.024568 192.168.10.1 → 192.168.10.2 ICMP 98 Echo (ping) request  id=0x1bc1, seq=3/768, ttl=64

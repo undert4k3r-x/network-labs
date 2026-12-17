@@ -1,0 +1,17 @@
+#title: Ієрархія протоколів у захопленні (Statistics -> Protocol Hierarchy)
+$ tshark -r session.pcap -q -z io,phs
+
+Protocol Hierarchy Statistics
+Filter: 
+
+eth                                      frames:44 bytes:4918
+  ip                                     frames:36 bytes:4582
+    udp                                  frames:6 bytes:1530
+      dhcp                               frames:4 bytes:1372
+      dns                                frames:2 bytes:158
+    icmp                                 frames:6 bytes:516
+    tcp                                  frames:24 bytes:2536
+      http                               frames:4 bytes:810
+        data-text-lines                  frames:2 bytes:530
+          tcp.segments                   frames:2 bytes:530
+  arp                                    frames:8 bytes:336

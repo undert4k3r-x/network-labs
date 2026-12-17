@@ -1,0 +1,12 @@
+#title: Кроки 7-9. Шлюз за замовчуванням, IP-адреса PC2, ping з PC1
+[PC2]$ route -n   (default gateway = адреса PC1)
+Kernel IP routing table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+0.0.0.0         10.0.0.1        0.0.0.0         UG    0      0        0 enp3s0
+10.0.0.0        0.0.0.0         255.0.0.0       U     0      0        0 enp3s0
+[PC2]$ ifconfig enp3s0 | grep inet
+        inet 10.0.0.10  netmask 255.0.0.0  broadcast 10.255.255.255
+[PC1]$ ping -c 2 10.0.0.10
+64 bytes from 10.0.0.10: icmp_seq=1 ttl=64 time=0.023 ms
+64 bytes from 10.0.0.10: icmp_seq=2 ttl=64 time=0.052 ms
+2 packets transmitted, 2 received, 0% packet loss, time 1022ms

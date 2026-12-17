@@ -1,0 +1,60 @@
+=== t=30 c ===
+%Cpu(s): 4.8 us, 38.1 sy, 0.0 ni, 28.6 id, 0.0 wa, 0.0 hi, 23.8 si, 4.8 st 
+MiB Mem : 8023.7 total, 7229.3 free, 436.3 used, 587.6 buff/cache 
+ping роутера з PC1: rtt min/avg/max/mdev = 0.034/0.037/0.042/0.003 ms
+HTTP роутера з PC1 (curl): код 200, 0.000906 c
+=== t=60 c ===
+%Cpu(s): 9.5 us, 42.9 sy, 0.0 ni, 28.6 id, 0.0 wa, 0.0 hi, 19.0 si, 0.0 st 
+MiB Mem : 8023.7 total, 7207.8 free, 457.1 used, 588.2 buff/cache 
+ping роутера з PC1: rtt min/avg/max/mdev = 0.022/0.027/0.032/0.004 ms
+HTTP роутера з PC1 (curl): код 200, 0.000772 c
+=== t=90 c ===
+%Cpu(s): 9.5 us, 38.1 sy, 0.0 ni, 19.0 id, 0.0 wa, 0.0 hi, 28.6 si, 4.8 st 
+MiB Mem : 8023.7 total, 7200.5 free, 446.2 used, 606.7 buff/cache 
+ping роутера з PC1: rtt min/avg/max/mdev = 0.023/0.026/0.029/0.002 ms
+HTTP роутера з PC1 (curl): код 200, 0.000826 c
+=== t=120 c ===
+%Cpu(s): 26.3 us, 36.8 sy, 0.0 ni, 31.6 id, 0.0 wa, 0.0 hi, 5.3 si, 0.0 st 
+MiB Mem : 8023.7 total, 7149.5 free, 491.6 used, 612.6 buff/cache 
+ping роутера з PC1: rtt min/avg/max/mdev = 0.012/0.018/0.022/0.004 ms
+HTTP роутера з PC1 (curl): код 200, 0.000932 c
+=== t=150 c ===
+%Cpu(s): 54.5 us, 18.2 sy, 0.0 ni, 13.6 id, 0.0 wa, 0.0 hi, 9.1 si, 4.5 st 
+MiB Mem : 8023.7 total, 7148.8 free, 492.1 used, 612.9 buff/cache 
+ping роутера з PC1: rtt min/avg/max/mdev = 0.022/0.029/0.038/0.006 ms
+HTTP роутера з PC1 (curl): код 200, 0.005907 c
+=== t=180 c ===
+%Cpu(s): 5.6 us, 66.7 sy, 0.0 ni, 16.7 id, 0.0 wa, 0.0 hi, 11.1 si, 0.0 st 
+MiB Mem : 8023.7 total, 7195.6 free, 444.8 used, 613.3 buff/cache 
+ping роутера з PC1: rtt min/avg/max/mdev = 0.016/0.031/0.056/0.017 ms
+HTTP роутера з PC1 (curl): код 200, 0.003642 c
+=== t=210 c ===
+%Cpu(s): 15.0 us, 45.0 sy, 0.0 ni, 30.0 id, 0.0 wa, 0.0 hi, 10.0 si, 0.0 st 
+MiB Mem : 8023.7 total, 7206.5 free, 434.1 used, 613.1 buff/cache 
+ping роутера з PC1: rtt min/avg/max/mdev = 0.024/0.029/0.032/0.003 ms
+HTTP роутера з PC1 (curl): код 200, 0.000817 c
+=== t=240 c ===
+%Cpu(s): 5.0 us, 45.0 sy, 0.0 ni, 20.0 id, 0.0 wa, 0.0 hi, 30.0 si, 0.0 st 
+MiB Mem : 8023.7 total, 7183.3 free, 455.1 used, 615.4 buff/cache 
+ping роутера з PC1: rtt min/avg/max/mdev = 0.035/0.038/0.040/0.002 ms
+HTTP роутера з PC1 (curl): код 200, 0.004636 c
+=== t=270 c ===
+%Cpu(s): 5.6 us, 33.3 sy, 0.0 ni, 27.8 id, 0.0 wa, 0.0 hi, 33.3 si, 0.0 st 
+MiB Mem : 8023.7 total, 7192.1 free, 445.2 used, 616.6 buff/cache 
+ping роутера з PC1: rtt min/avg/max/mdev = 0.037/0.042/0.045/0.003 ms
+HTTP роутера з PC1 (curl): код 200, 0.001605 c
+=== t=300 c ===
+%Cpu(s): 10.5 us, 36.8 sy, 0.0 ni, 26.3 id, 0.0 wa, 0.0 hi, 26.3 si, 0.0 st 
+MiB Mem : 8023.7 total, 7192.4 free, 444.9 used, 616.6 buff/cache 
+ping роутера з PC1: rtt min/avg/max/mdev = 0.024/0.029/0.035/0.004 ms
+HTTP роутера з PC1 (curl): код 200, 0.000781 c
+=== t=330 c ===
+%Cpu(s): 5.3 us, 47.4 sy, 0.0 ni, 26.3 id, 0.0 wa, 0.0 hi, 21.1 si, 0.0 st 
+MiB Mem : 8023.7 total, 7193.6 free, 443.6 used, 616.6 buff/cache 
+ping роутера з PC1: rtt min/avg/max/mdev = 0.017/0.036/0.049/0.013 ms
+HTTP роутера з PC1 (curl): код 200, 0.000967 c
+=== t=360 c ===
+%Cpu(s): 0.0 us, 4.8 sy, 0.0 ni, 95.2 id, 0.0 wa, 0.0 hi, 0.0 si, 0.0 st 
+MiB Mem : 8023.7 total, 7668.2 free, 400.3 used, 160.2 buff/cache 
+ping роутера з PC1: rtt min/avg/max/mdev = 0.044/0.077/0.098/0.023 ms
+HTTP роутера з PC1 (curl): код 200, 0.001858 c

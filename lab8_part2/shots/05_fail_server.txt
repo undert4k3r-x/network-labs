@@ -1,0 +1,29 @@
+#title: Тест, негативний кейс 3: iperf3-сервер не запускається (IPERF_SERVER_CMD="iperf3 -s -p 99999 -D")
+[PC2]$ IPERF_SERVER_CMD="iperf3 -s -p 99999 -D" pytest iperf_test.py
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: /home/claude/labs/lab8_part2
+configfile: pytest.ini
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 2 items
+iperf_test.py::TestSuite::test_iperf3_client_connection FAILED           [ 50%]
+iperf_test.py::TestSuite::test_iperf3_server_started_without_errors FAILED [100%]
+=================================== FAILURES ===================================
+___________________ TestSuite.test_iperf3_client_connection ____________________
+iperf_test.py:17: in test_iperf3_client_connection
+    assert not error, f'Помилка iperf-клієнта: {error}'
+E   AssertionError: Помилка iperf-клієнта: iperf3: error - unable to connect to server - server may have stopped running or use a differ
+E     
+E   assert not 'iperf3: error - unable to connect to server - server may have stopped running or use a different port, firewall issue, etc.: Connectio
+_____________ TestSuite.test_iperf3_server_started_without_errors ______________
+iperf_test.py:27: in test_iperf3_server_started_without_errors
+    assert not server, f'Помилка запуску iperf-сервера: {server}'
+E   AssertionError: Помилка запуску iperf-сервера: iperf3: parameter error - port number must be between 1 and 65535 inclusive
+E     
+E     Usage: iperf3 [-s|-c host] [options]
+E     Try `iperf3 --help' for more information.
+E   assert not "iperf3: parameter error - port number must be between 1 and 65535 inclusive\n\nUsage: iperf3 [-s|-c host] [options]\nTry `iperf3 --hel
+=========================== short test summary info ============================
+FAILED iperf_test.py::TestSuite::test_iperf3_client_connection - AssertionErr...
+FAILED iperf_test.py::TestSuite::test_iperf3_server_started_without_errors - ...
+============================== 2 failed in 10.88s ==============================

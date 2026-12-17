@@ -1,0 +1,14 @@
+#title: Несправність 2: Wireshark - запити приходять на enp3s0, але назовні (wlp2s0) не виходять
+$ tshark -r fault2_in.pcap -Y icmp -t r   (enp3s0, внутрішня мережа)
+    1   0.000000    10.0.0.10 → 8.8.8.8      ICMP 98 Echo (ping) request  id=0x0f14, seq=1/256, ttl=64
+    2   1.000468    10.0.0.10 → 8.8.8.8      ICMP 98 Echo (ping) request  id=0x0f14, seq=2/512, ttl=64
+    3   2.024498    10.0.0.10 → 8.8.8.8      ICMP 98 Echo (ping) request  id=0x0f14, seq=3/768, ttl=64
+$ tshark -r fault2_out.pcap -Y icmp -t r   (wlp2s0, назовні)
+(пакетів ICMP: 0)
+--- усунення ---
+[PC1]$ sudo sysctl -w net.ipv4.ip_forward=1
+net.ipv4.ip_forward = 1
+[PC2]$ ping -c 2 8.8.8.8
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=63 time=0.068 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=63 time=0.056 ms
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms

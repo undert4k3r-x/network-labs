@@ -1,0 +1,27 @@
+#title: Інкапсуляція: пакет HTTP GET (кадр 36) - усі рівні моделі OSI в одному кадрі
+$ tshark -r session.pcap -Y "frame.number==36" -V   (скорочено)
+Frame 36: 140 bytes on wire (1120 bits), 140 bytes captured (1120 bits)
+    Encapsulation type: Ethernet (1)
+    Frame Length: 140 bytes (1120 bits)
+Ethernet II, Src: 9a:8f:6a:59:7d:a8 (9a:8f:6a:59:7d:a8), Dst: f2:30:a0:5c:9b:b2 (f2:30:a0:5c:9b:b2)
+    Destination: f2:30:a0:5c:9b:b2 (f2:30:a0:5c:9b:b2)
+    Source: 9a:8f:6a:59:7d:a8 (9a:8f:6a:59:7d:a8)
+    Type: IPv4 (0x0800)
+Internet Protocol Version 4, Src: 10.0.0.10, Dst: 93.184.216.34
+    Time to Live: 64
+    Protocol: TCP (6)
+    Source Address: 10.0.0.10
+    Destination Address: 93.184.216.34
+Transmission Control Protocol, Src Port: 53530, Dst Port: 80, Seq: 1, Ack: 1, Len: 74
+    Source Port: 53530
+    Destination Port: 80
+    Sequence Number (raw): 2069147549
+    Flags: 0x018 (PSH, ACK)
+    Window: 63
+Hypertext Transfer Protocol
+        Request Method: GET
+        Request URI: /
+        Request Version: HTTP/1.1
+    Host: example.com\r\n
+    User-Agent: curl/8.5.0\r\n
+    Accept: */*\r\n

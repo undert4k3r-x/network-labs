@@ -1,0 +1,6 @@
+#title: Навантаження UDP (small): звіт iperf-сервера PC1 (втрати, jitter)
+[PC1]$ iperf -s -u
+Server listening on UDP port 5001
+[  1] local 10.0.0.1 port 5001 connected with 10.0.0.2 port 49131
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-360.0000 sec   113 GBytes  2.69 Gbits/sec   0.000 ms 17240359/138337486 (12%)

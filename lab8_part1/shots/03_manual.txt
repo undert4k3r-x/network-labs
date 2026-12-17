@@ -1,0 +1,22 @@
+#title: Ручний тест: iperf3-сервер і клієнт (iperf3 -c 10.0.0.1 -i 1 -t 10)
+[PC1]$ iperf3 -s   (запущено вручну в окремому терміналі)
+[PC2]$ iperf3 -c 10.0.0.1 -i 1 -t 10
+Connecting to host 10.0.0.1, port 5201
+[  5] local 10.0.0.2 port 52488 connected to 10.0.0.1 port 5201
+[ ID] Interval           Transfer     Bitrate         Retr  Cwnd
+[  5]   0.00-1.00   sec  1.49 GBytes  12.8 Gbits/sec  3178    701 KBytes       
+[  5]   1.00-2.00   sec  1.62 GBytes  13.9 Gbits/sec  2275   1.43 MBytes       
+[  5]   2.00-3.00   sec  1.55 GBytes  13.4 Gbits/sec  5711    416 KBytes       
+[  5]   3.00-4.01   sec  1.60 GBytes  13.7 Gbits/sec  1652    390 KBytes       
+[  5]   4.01-5.00   sec  1.72 GBytes  14.9 Gbits/sec  1580   2.24 MBytes       
+[  5]   5.00-6.00   sec  1.61 GBytes  13.9 Gbits/sec  1385    891 KBytes       
+[  5]   6.00-7.00   sec  1.80 GBytes  15.5 Gbits/sec  396   2.19 MBytes       
+[  5]   7.00-8.00   sec  1.69 GBytes  14.6 Gbits/sec  692   1.06 MBytes       
+[  5]   8.00-9.00   sec  1.82 GBytes  15.6 Gbits/sec  606   1.06 MBytes       
+[  5]   9.00-10.00  sec  1.54 GBytes  13.3 Gbits/sec  863   2.67 MBytes       
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Retr
+[  5]   0.00-10.00  sec  16.5 GBytes  14.1 Gbits/sec  18338             sender
+[  5]   0.00-10.00  sec  16.5 GBytes  14.1 Gbits/sec                  receiver
+
+iperf Done.

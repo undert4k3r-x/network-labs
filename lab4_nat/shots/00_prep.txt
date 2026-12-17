@@ -1,0 +1,16 @@
+#title: Підготовка: PC2 отримує адресу від DHCP-сервера PC1 (лаб. №3)
+[PC2]$ sudo dhclient -v enp3s0
+Internet Systems Consortium DHCP Client 4.4.3-P1
+DHCPDISCOVER on enp3s0 to 255.255.255.255 port 67 interval 3 (xid=0x6c442d6b)
+DHCPOFFER of 10.0.0.10 from 10.0.0.1
+DHCPREQUEST for 10.0.0.10 on enp3s0 to 255.255.255.255 port 67 (xid=0x6b2d446c)
+DHCPACK of 10.0.0.10 from 10.0.0.1 (xid=0x6c442d6b)
+bound to 10.0.0.10 -- renewal in 292 seconds.
+[PC2]$ ifconfig enp3s0
+enp3s0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+        inet 10.0.0.10  netmask 255.0.0.0  broadcast 10.255.255.255
+[PC2]$ route -n
+Kernel IP routing table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+0.0.0.0         10.0.0.1        0.0.0.0         UG    0      0        0 enp3s0
+10.0.0.0        0.0.0.0         255.0.0.0       U     0      0        0 enp3s0

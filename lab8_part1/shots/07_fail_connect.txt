@@ -1,0 +1,6 @@
+#title: Автоматизований тест, негативний кейс 2: сервер не запущено (помилка підключення)
+[PC2]$ python3 iperf_client.py 10.0.0.1
+ПОМИЛКА: iperf3: error - unable to connect to server - server may have stopped running or use a different port, firewall issue, etc.: Connection refused
+
+TEST ERROR: не вдалося підключитися до iperf-сервера
+[код завершення: 2]

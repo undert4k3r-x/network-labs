@@ -1,0 +1,16 @@
+#title: Troubleshooting 2-3. Доступ PC1 до Інтернету; таблиці маршрутизації
+[PC1]$ ping -c 2 google.com
+64 bytes from 93.184.216.34: icmp_seq=1 ttl=64 time=0.017 ms
+64 bytes from 93.184.216.34: icmp_seq=2 ttl=64 time=0.056 ms
+2 packets transmitted, 2 received, 0% packet loss, time 1024ms
+[PC1]$ route -n   (gateway - роутер 192.168.1.1)
+Kernel IP routing table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+0.0.0.0         192.168.1.1     0.0.0.0         UG    0      0        0 wlp2s0
+10.0.0.0        0.0.0.0         255.0.0.0       U     0      0        0 enp3s0
+192.168.1.0     0.0.0.0         255.255.255.0   U     0      0        0 wlp2s0
+[PC2]$ route -n   (gateway - PC1 10.0.0.1)
+Kernel IP routing table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+0.0.0.0         10.0.0.1        0.0.0.0         UG    0      0        0 enp3s0
+10.0.0.0        0.0.0.0         255.0.0.0       U     0      0        0 enp3s0

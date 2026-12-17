@@ -1,0 +1,7 @@
+#title: Лічильники правила та таблиця трансляцій conntrack
+$ sudo iptables -t nat -L POSTROUTING -n -v
+Chain POSTROUTING (policy ACCEPT 2 packets, 134 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    6   428 MASQUERADE  0    --  *      wlp2s0  10.0.0.0/24          0.0.0.0/0           
+$ sudo conntrack -L -p icmp
+icmp     1 28 src=10.0.0.10 dst=93.184.216.34 type=8 code=0 id=3779 src=93.184.216.34 dst=192.168.1.2 type=0 code=0 id=3779 mark=0 use=1

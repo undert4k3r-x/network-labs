@@ -1,0 +1,13 @@
+#title: TC-ARP-01. Wireshark/tshark: Request (broadcast) і Reply (unicast)
+$ tshark -r tc01.pcap -Y arp -t r
+    1   0.000000 ae:b4:58:93:13:4b → Broadcast    ARP 42 Who has 192.168.10.2? Tell 192.168.10.1
+    2   0.000013 0a:40:14:d5:73:5e → ae:b4:58:93:13:4b ARP 42 192.168.10.2 is at 0a:40:14:d5:73:5e
+$ tshark -r tc01.pcap -Y "arp.opcode==2" -V   (скорочено)
+Ethernet II, Src: 0a:40:14:d5:73:5e (0a:40:14:d5:73:5e), Dst: ae:b4:58:93:13:4b (ae:b4:58:93:13:4b)
+Hardware type: Ethernet (1)
+Protocol type: IPv4 (0x0800)
+Opcode: reply (2)
+Sender MAC address: 0a:40:14:d5:73:5e (0a:40:14:d5:73:5e)
+Sender IP address: 192.168.10.2
+Target MAC address: ae:b4:58:93:13:4b (ae:b4:58:93:13:4b)
+Target IP address: 192.168.10.1

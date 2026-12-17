@@ -1,0 +1,21 @@
+#title: HTTP-сеанс 1. PC2: відкриваємо сторінку роутера за IP-адресою (curl -v http://192.168.1.1/)
+[PC2]$ curl -v http://192.168.1.1/
+*   Trying 192.168.1.1:80...
+* Connected to 192.168.1.1 (192.168.1.1) port 80
+> GET / HTTP/1.1
+> Host: 192.168.1.1
+> User-Agent: curl/8.5.0
+> Accept: */*
+> 
+* HTTP 1.0, assume close after body
+< HTTP/1.0 200 OK
+< Server: SimpleHTTP/0.6 Python/3.13.18
+< Date: Wed, 09 Dec 2026 17:09:55 GMT
+< Content-type: text/html
+< Content-Length: 190
+< Last-Modified: Wed, 09 Dec 2026 17:09:47 GMT
+< 
+{ [190 bytes data]
+* Closing connection
+<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><title>Router admin</title></head>
+<body><h1>Home Router 192.168.1.1</h1><p>Status: online. Connected clients: 1</p></body></html>

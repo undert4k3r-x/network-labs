@@ -1,0 +1,15 @@
+#title: Базове завдання: очищення ARP-таблиці, ping PC2
+[PC1]$ sudo arp -d 192.168.10.2 ; arp -a
+No ARP entry for 192.168.10.2
+(таблиця порожня)
+[PC1]$ ping -c 3 192.168.10.2
+PING 192.168.10.2 (192.168.10.2) 56(84) bytes of data.
+64 bytes from 192.168.10.2: icmp_seq=1 ttl=64 time=0.062 ms
+64 bytes from 192.168.10.2: icmp_seq=2 ttl=64 time=0.073 ms
+64 bytes from 192.168.10.2: icmp_seq=3 ttl=64 time=0.059 ms
+
+--- 192.168.10.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2054ms
+rtt min/avg/max/mdev = 0.059/0.064/0.073/0.006 ms
+[PC1]$ arp -a
+? (192.168.10.2) at 0a:40:14:d5:73:5e [ether] on enp3s0

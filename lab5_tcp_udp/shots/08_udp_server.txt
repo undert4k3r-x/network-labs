@@ -1,0 +1,9 @@
+#title: Крок 5. UDP: вивід iperf-сервера на PC1 (iperf -s -u)
+[PC1]$ iperf -s -u
+------------------------------------------------------------
+Server listening on UDP port 5001
+UDP buffer size:  208 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.1 port 5001 connected with 10.0.0.2 port 46410
+[ ID] Interval       Transfer     Bandwidth        Jitter   Lost/Total Datagrams
+[  1] 0.0000-10.0153 sec  1.25 MBytes  1.05 Mbits/sec   0.004 ms 0/895 (0%)

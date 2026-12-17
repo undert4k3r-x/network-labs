@@ -1,0 +1,13 @@
+#title: Стенд: адреси та MAC-адреси вузлів PC1 і PC2
+[PC1]$ ifconfig enp3s0
+enp3s0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+        inet 192.168.10.1  netmask 255.255.255.0  broadcast 192.168.10.255
+        ether ae:b4:58:93:13:4b  txqueuelen 1000  (Ethernet)
+[PC2]$ ifconfig enp3s0
+enp3s0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+        inet 192.168.10.2  netmask 255.255.255.0  broadcast 192.168.10.255
+        ether 0a:40:14:d5:73:5e  txqueuelen 1000  (Ethernet)
+[PC1]$ ping -c 2 192.168.10.2
+64 bytes from 192.168.10.2: icmp_seq=1 ttl=64 time=0.038 ms
+64 bytes from 192.168.10.2: icmp_seq=2 ttl=64 time=0.055 ms
+2 packets transmitted, 2 received, 0% packet loss, time 1026ms

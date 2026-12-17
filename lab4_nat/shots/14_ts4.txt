@@ -1,0 +1,13 @@
+#title: Troubleshooting 6-7. Правила NAT та зв'язок PC2 з DNS
+[PC1]$ sudo iptables -t nat -L -n -v
+Chain POSTROUTING (policy ACCEPT 7 packets, 502 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    6   428 MASQUERADE  0    --  *      wlp2s0  10.0.0.0/24          0.0.0.0/0           
+[PC2]$ ping -c 2 192.168.1.1   (DNS роутера)
+64 bytes from 192.168.1.1: icmp_seq=1 ttl=63 time=0.074 ms
+64 bytes from 192.168.1.1: icmp_seq=2 ttl=63 time=0.087 ms
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+[PC2]$ ping -c 2 8.8.8.8   (DNS Google)
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=63 time=0.061 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=63 time=0.074 ms
+2 packets transmitted, 2 received, 0% packet loss, time 1019ms

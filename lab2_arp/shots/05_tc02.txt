@@ -1,0 +1,21 @@
+#title: TC-ARP-02. Оновлення ARP-таблиці при отриманні ARP Reply
+[PC1]$ ip neigh   (порожньо)
+[PC1]$ ping -c 1 192.168.10.2
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+[PC1]$ ip neigh show 192.168.10.2   (після ARP Reply)
+192.168.10.2 dev enp3s0 lladdr 0a:40:14:d5:73:5e REACHABLE 
+[PC1]$ arp -d 192.168.10.2
+[PC1]$ ip neigh show 192.168.10.2
+(запис видалено)
+[PC1]$ ping -c 1 192.168.10.2
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+[PC1]$ ip neigh show 192.168.10.2   (запис створено знову)
+192.168.10.2 dev enp3s0 lladdr 0a:40:14:d5:73:5e REACHABLE 
+--- змінюємо MAC PC2: ip link set dev enp3s0 address 02:aa:bb:cc:dd:02 ---
+[PC1]$ ip neigh show 192.168.10.2   (до оновлення - старий MAC)
+192.168.10.2 dev enp3s0 lladdr 0a:40:14:d5:73:5e REACHABLE 
+[PC2]$ arping -A -c 1 -I enp3s0 192.168.10.2   (PC2 розсилає ARP Reply зі своєю новою MAC-адресою)
+Sent 1 probes (1 broadcast(s))
+Received 0 response(s)
+[PC1]$ ip neigh show 192.168.10.2   (після ARP Reply - новий MAC)
+192.168.10.2 dev enp3s0 lladdr 02:aa:bb:cc:dd:02 STALE 

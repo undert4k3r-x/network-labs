@@ -1,0 +1,12 @@
+#title: Troubleshooting 1. Wireshark: ARP-запит і ARP-відповідь між PC1 і PC2
+$ tshark -r ts1.pcap -Y "arp || icmp" -t r
+    1   0.000000 32:ce:b3:db:c9:e6 → Broadcast    ARP 42 Who has 10.0.0.10? Tell 10.0.0.1
+    2   0.000030 be:ee:ea:ac:3c:bd → 32:ce:b3:db:c9:e6 ARP 42 10.0.0.10 is at be:ee:ea:ac:3c:bd
+    3   0.000033     10.0.0.1 → 10.0.0.10    ICMP 98 Echo (ping) request  id=0x0edb, seq=1/256, ttl=64
+    4   0.000047    10.0.0.10 → 10.0.0.1     ICMP 98 Echo (ping) reply    id=0x0edb, seq=1/256, ttl=64 (request in 3)
+    5   1.014282     10.0.0.1 → 10.0.0.10    ICMP 98 Echo (ping) request  id=0x0edb, seq=2/512, ttl=64
+    6   1.014324    10.0.0.10 → 10.0.0.1     ICMP 98 Echo (ping) reply    id=0x0edb, seq=2/512, ttl=64 (request in 5)
+    7   1.017967    10.0.0.10 → 10.0.0.1     ICMP 98 Echo (ping) request  id=0x0edd, seq=1/256, ttl=64
+    8   1.018008     10.0.0.1 → 10.0.0.10    ICMP 98 Echo (ping) reply    id=0x0edd, seq=1/256, ttl=64 (request in 7)
+    9   2.038281    10.0.0.10 → 10.0.0.1     ICMP 98 Echo (ping) request  id=0x0edd, seq=2/512, ttl=64
+   10   2.038330     10.0.0.1 → 10.0.0.10    ICMP 98 Echo (ping) reply    id=0x0edd, seq=2/512, ttl=64 (request in 9)

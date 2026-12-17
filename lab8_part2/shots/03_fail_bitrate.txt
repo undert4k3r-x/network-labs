@@ -1,0 +1,19 @@
+#title: Тест, негативний кейс 1: пропускна здатність нижча за норму (IPERF_CLIENT_ARGS="-b 10M")
+[PC2]$ IPERF_CLIENT_ARGS="-b 10M" pytest iperf_test.py
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: /home/claude/labs/lab8_part2
+configfile: pytest.ini
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 2 items
+iperf_test.py::TestSuite::test_iperf3_client_connection FAILED           [ 50%]
+iperf_test.py::TestSuite::test_iperf3_server_started_without_errors PASSED [100%]
+=================================== FAILURES ===================================
+___________________ TestSuite.test_iperf3_client_connection ____________________
+iperf_test.py:22: in test_iperf3_client_connection
+    assert value['Transfer'] > MIN_TRANSFER, f'Transfer {value["Transfer"]} МБайт <= {MIN_TRANSFER}: {value}'
+E   AssertionError: Transfer 1.25 МБайт <= 2: {'Interval': '0.00-1.00', 'Transfer': 1.25, 'Bitrate': 10.5, 'Retr': 0.0, 'Cwnd': 273.0}
+E   assert 1.25 > 2
+=========================== short test summary info ============================
+FAILED iperf_test.py::TestSuite::test_iperf3_client_connection - AssertionErr...
+========================= 1 failed, 1 passed in 10.96s =========================

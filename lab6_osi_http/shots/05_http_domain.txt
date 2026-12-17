@@ -1,0 +1,24 @@
+#title: HTTP-сеанс 2. PC2: сторінка за доменним іменем (DNS + ARP + TCP + HTTP)
+[PC2]$ curl -v http://example.com/
+* Host example.com:80 was resolved.
+* IPv6: (none)
+* IPv4: 93.184.216.34
+*   Trying 93.184.216.34:80...
+* Connected to example.com (93.184.216.34) port 80
+> GET / HTTP/1.1
+> Host: example.com
+> User-Agent: curl/8.5.0
+> Accept: */*
+> 
+* HTTP 1.0, assume close after body
+< HTTP/1.0 200 OK
+< Server: SimpleHTTP/0.6 Python/3.13.18
+< Date: Wed, 09 Dec 2026 17:09:56 GMT
+< Content-type: text/html
+< Content-Length: 208
+< Last-Modified: Wed, 09 Dec 2026 17:09:47 GMT
+< 
+{ [208 bytes data]
+* Closing connection
+<!DOCTYPE html><html lang="uk"><head><meta charset="utf-8"><title>Example Domain</title></head>
+<body><h1>Example Domain</h1><p>This domain is for use in illustrative examples in documents.</p></body></html>

@@ -1,0 +1,20 @@
+#title: Звільнення адреси та отримання нової (dhclient -r / dhclient)
+[PC2]$ sudo dhclient -r enp3s0
+Killed old client process
+Listening on LPF/enp3s0/82:a0:e0:de:06:c2
+Sending on   LPF/enp3s0/82:a0:e0:de:06:c2
+Sending on   Socket/fallback
+DHCPRELEASE of 10.0.0.10 on enp3s0 to 10.0.0.1 port 67 (xid=0x1b947127)
+[PC2]$ ifconfig enp3s0
+enp3s0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+        ether 82:a0:e0:de:06:c2  txqueuelen 1000  (Ethernet)
+[PC2]$ sudo dhclient -v enp3s0
+Internet Systems Consortium DHCP Client 4.4.3-P1
+DHCPDISCOVER on enp3s0 to 255.255.255.255 port 67 interval 3 (xid=0x2771941b)
+DHCPOFFER of 10.0.0.10 from 10.0.0.1
+DHCPREQUEST for 10.0.0.10 on enp3s0 to 255.255.255.255 port 67 (xid=0x1b947127)
+DHCPACK of 10.0.0.10 from 10.0.0.1 (xid=0x2771941b)
+bound to 10.0.0.10 -- renewal in 301 seconds.
+[PC2]$ ifconfig enp3s0
+enp3s0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+        inet 10.0.0.10  netmask 255.0.0.0  broadcast 10.255.255.255

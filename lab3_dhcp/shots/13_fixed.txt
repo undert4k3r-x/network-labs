@@ -1,0 +1,11 @@
+#title: Повторне тестування після виправлення (range 10.0.0.10 - 10.0.0.20 повернено)
+[PC1]$ grep range /etc/dhcp/dhcpd.conf
+range 10.0.0.10 10.0.0.20;
+[PC2]$ sudo dhclient -v enp3s0
+Internet Systems Consortium DHCP Client 4.4.3-P1
+DHCPREQUEST for 10.0.0.10 on enp3s0 to 255.255.255.255 port 67 (xid=0x568b3afc)
+DHCPACK of 10.0.0.10 from 10.0.0.1 (xid=0xfc3a8b56)
+bound to 10.0.0.10 -- renewal in 233 seconds.
+[PC2]$ ifconfig enp3s0
+enp3s0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+        inet 10.0.0.10  netmask 255.0.0.0  broadcast 10.255.255.255

@@ -1,0 +1,12 @@
+#title: Wireshark/tshark: інтерфейс enp3s0 (внутрішня мережа) - адреса джерела 10.0.0.10
+$ tshark -r nat_inside.pcap -Y "(dns && dns.qry.type != 12) || icmp" -t r
+    1   0.000000    10.0.0.10 → 192.168.1.1  DNS 70 Standard query 0xe8a6 A google.com
+    2   0.000058    10.0.0.10 → 192.168.1.1  DNS 70 Standard query 0xe0a5 AAAA google.com
+    3   0.000157  192.168.1.1 → 10.0.0.10    DNS 86 Standard query response 0xe8a6 A google.com A 93.184.216.34
+    4   0.000189  192.168.1.1 → 10.0.0.10    DNS 70 Standard query response 0xe0a5 Refused AAAA google.com
+    5   0.000250    10.0.0.10 → 93.184.216.34 ICMP 98 Echo (ping) request  id=0x0ec3, seq=1/256, ttl=64
+    6   0.000268 93.184.216.34 → 10.0.0.10    ICMP 98 Echo (ping) reply    id=0x0ec3, seq=1/256, ttl=63 (request in 5)
+   15   1.021248    10.0.0.10 → 93.184.216.34 ICMP 98 Echo (ping) request  id=0x0ec3, seq=2/512, ttl=64
+   16   1.021293 93.184.216.34 → 10.0.0.10    ICMP 98 Echo (ping) reply    id=0x0ec3, seq=2/512, ttl=63 (request in 15)
+   17   2.045251    10.0.0.10 → 93.184.216.34 ICMP 98 Echo (ping) request  id=0x0ec3, seq=3/768, ttl=64
+   18   2.045301 93.184.216.34 → 10.0.0.10    ICMP 98 Echo (ping) reply    id=0x0ec3, seq=3/768, ttl=63 (request in 17)

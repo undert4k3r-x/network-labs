@@ -1,0 +1,11 @@
+#title: Крок 3. Увімкнення маршрутизації в ядрі Linux
+$ cat /proc/sys/net/ipv4/ip_forward   (до)
+0
+$ sudo sysctl -w net.ipv4.ip_forward=1
+net.ipv4.ip_forward = 1
+$ cat /proc/sys/net/ipv4/ip_forward   (після)
+1
+$ echo "net.ipv4.conf.all.forwarding=1" >> /etc/sysctl.conf
+$ tail -2 /etc/sysctl.conf
+
+net.ipv4.conf.all.forwarding=1

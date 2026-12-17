@@ -1,0 +1,10 @@
+#title: Кроки 4-5. Запуск DHCP-сервера на PC1
+$ sudo dhcpd -4 -f -d enp3s0 &
+Listening on LPF/enp3s0/06:19:56:91:b1:ff/10.0.0.0/8
+Sending on   LPF/enp3s0/06:19:56:91:b1:ff/10.0.0.0/8
+Sending on   Socket/fallback/fallback-net
+Server starting service.
+$ pgrep -a dhcpd
+2435 dhcpd -4 -f -d -cf /etc/dhcp/dhcpd.conf -lf /var/lib/dhcp/dhcpd.leases -pf /tmp/dhcpd.pid enp3s0
+$ sudo ss -ulnp | grep :67   (PC1)
+UNCONN 0      0            0.0.0.0:67        0.0.0.0:*    

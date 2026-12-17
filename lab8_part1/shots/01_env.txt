@@ -1,0 +1,13 @@
+#title: Середовище: версії Python, iperf3, адреси вузлів
+$ python3 --version
+Python 3.13.18
+$ iperf3 --version | head -1
+iperf 3.16 (cJSON 1.7.15)
+[PC1 - сервер]$ ifconfig enp3s0 | grep "inet "
+        inet 10.0.0.1  netmask 255.0.0.0  broadcast 10.255.255.255
+[PC2 - клієнт]$ ifconfig enp3s0 | grep "inet "
+        inet 10.0.0.2  netmask 255.0.0.0  broadcast 10.255.255.255
+[PC2]$ ping -c 2 10.0.0.1
+64 bytes from 10.0.0.1: icmp_seq=1 ttl=64 time=0.032 ms
+64 bytes from 10.0.0.1: icmp_seq=2 ttl=64 time=0.030 ms
+2 packets transmitted, 2 received, 0% packet loss, time 1014ms

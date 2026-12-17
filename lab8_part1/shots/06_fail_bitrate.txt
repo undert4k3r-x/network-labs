@@ -1,0 +1,11 @@
+#title: Автоматизований тест, негативний кейс 1: пропускна здатність нижча за норму (клієнт обмежено -b 10M)
+[PC2]$ python3 iperf_client.py 10.0.0.1 -t 5 -b 10M
+Критерій: Transfer > 2.0 МБайт та Bitrate > 20.0 Мбіт/с
+НЕ ПРОЙШОВ: {'Interval': '0.00-1.00', 'Transfer': 1.25, 'Bitrate': 10.5, 'Retr': 0.0, 'Cwnd': 273.0}
+НЕ ПРОЙШОВ: {'Interval': '1.00-2.00', 'Transfer': 1.25, 'Bitrate': 10.5, 'Retr': 0.0, 'Cwnd': 273.0}
+НЕ ПРОЙШОВ: {'Interval': '2.00-3.00', 'Transfer': 1.12, 'Bitrate': 9.44, 'Retr': 0.0, 'Cwnd': 273.0}
+НЕ ПРОЙШОВ: {'Interval': '3.00-4.00', 'Transfer': 1.25, 'Bitrate': 10.5, 'Retr': 0.0, 'Cwnd': 273.0}
+НЕ ПРОЙШОВ: {'Interval': '4.00-5.00', 'Transfer': 1.12, 'Bitrate': 9.43, 'Retr': 0.0, 'Cwnd': 273.0}
+Інтервалів розпізнано: 5
+TEST FAILED
+[код завершення: 1]

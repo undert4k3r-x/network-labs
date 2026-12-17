@@ -1,0 +1,5 @@
+#title: Перевірка teardown: після тестів iperf3 на сервері зупинено, SSH-сесій немає
+[PC1]$ pgrep -a iperf3   (порожньо - фікстура server зупинила сервер)
+(процесів iperf3 немає)
+[PC1]$ ss -tn state established "( sport = :22 )"
+Recv-Q Send-Q Local Address:Port Peer Address:PortProcess

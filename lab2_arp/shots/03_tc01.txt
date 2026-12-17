@@ -1,0 +1,12 @@
+#title: TC-ARP-01. Отримання MAC-адреси за відомою IP-адресою
+[PC1]$ arp -an   (запису PC2 немає)
+(таблиця порожня)
+[PC1]$ ping -c 3 192.168.10.2
+64 bytes from 192.168.10.2: icmp_seq=1 ttl=64 time=0.062 ms
+64 bytes from 192.168.10.2: icmp_seq=2 ttl=64 time=0.074 ms
+64 bytes from 192.168.10.2: icmp_seq=3 ttl=64 time=0.083 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2037ms
+[PC1]$ arp -an
+? (192.168.10.2) at 0a:40:14:d5:73:5e [ether] on enp3s0
+Реальний MAC PC2 (ip link на PC2): 0a:40:14:d5:73:5e
+MAC у ARP-таблиці PC1:            0a:40:14:d5:73:5e

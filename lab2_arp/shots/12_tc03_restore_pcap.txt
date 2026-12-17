@@ -1,0 +1,6 @@
+#title: TC-ARP-03. Wireshark/tshark: після видалення запису знову ARP Request/Reply
+$ tshark -r tc03c.pcap -Y "arp || icmp" -t r
+    1   0.000000 ae:b4:58:93:13:4b → Broadcast    ARP 42 Who has 192.168.10.2? Tell 192.168.10.1
+    2   0.000018 0a:40:14:d5:73:5e → ae:b4:58:93:13:4b ARP 42 192.168.10.2 is at 0a:40:14:d5:73:5e
+    3   0.000021 192.168.10.1 → 192.168.10.2 ICMP 98 Echo (ping) request  id=0x1bdb, seq=1/256, ttl=64
+    4   0.000035 192.168.10.2 → 192.168.10.1 ICMP 98 Echo (ping) reply    id=0x1bdb, seq=1/256, ttl=64 (request in 3)

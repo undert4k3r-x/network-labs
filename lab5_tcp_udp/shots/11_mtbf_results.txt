@@ -1,0 +1,29 @@
+#title: Результати MTBF-тесту: вміст tcp_pc2.txt (скорочено) та статистика
+$ head -14 tcp_pc2.txt
+------------------------------------------------------------
+Client connecting to 10.0.0.1, TCP port 5001
+TCP window size: 16.0 KByte (default)
+------------------------------------------------------------
+[  1] local 10.0.0.2 port 42490 connected with 10.0.0.1 port 5001 (icwnd/mss/irtt=14/1448/42)
+[ ID] Interval       Transfer     Bandwidth
+[  1] 0.0000-1.0000 sec  2.09 GBytes  17.9 Gbits/sec
+[  1] 1.0000-2.0000 sec  1.79 GBytes  15.4 Gbits/sec
+[  1] 2.0000-3.0000 sec  1.83 GBytes  15.7 Gbits/sec
+[  1] 3.0000-4.0000 sec  1.85 GBytes  15.9 Gbits/sec
+[  1] 4.0000-5.0000 sec  1.95 GBytes  16.8 Gbits/sec
+[  1] 5.0000-6.0000 sec  1.82 GBytes  15.7 Gbits/sec
+[  1] 6.0000-7.0000 sec  1.97 GBytes  16.9 Gbits/sec
+[  1] 7.0000-8.0000 sec  1.89 GBytes  16.3 Gbits/sec
+...
+$ tail -3 tcp_pc2.txt
+[  1] 28.0000-29.0000 sec  1.83 GBytes  15.7 Gbits/sec
+[  1] 29.0000-30.0000 sec  1.99 GBytes  17.1 Gbits/sec
+[  1] 0.0000-30.0005 sec  52.9 GBytes  15.2 Gbits/sec
+
+$ ./plotTCP.gpi   ->  mtbf_tcp.png
+35572 mtbf/mtbf_tcp.png
+
+Статистика інтервалів tcp_pc2.txt (Gbit/s):
+інтервалів: 29, середнє: 15.09, мін: 13.30, макс: 17.90
+Статистика інтервалів tcp_pc2_tc2gbit.txt (Gbit/s):
+інтервалів: 29, середнє: 1.89, мін: 1.66, макс: 1.93

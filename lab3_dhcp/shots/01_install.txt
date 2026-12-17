@@ -1,0 +1,11 @@
+#title: Крок 1-2. Встановлення isc-dhcp-server, INTERFACESv4
+$ dpkg -l isc-dhcp-server | tail -1
+ii  isc-dhcp-server 4.4.3-P1-4ubuntu2 amd64        ISC DHCP server for automatic IP address assignment
+$ sudo nano /etc/default/isc-dhcp-server
+$ grep ^INTERFACES /etc/default/isc-dhcp-server
+INTERFACESv6=""
+INTERFACESv4="enp3s0"
+$ ifconfig enp3s0   (PC1 - сервер)
+enp3s0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+        inet 10.0.0.1  netmask 255.0.0.0  broadcast 10.255.255.255
+        ether 06:19:56:91:b1:ff  txqueuelen 1000  (Ethernet)

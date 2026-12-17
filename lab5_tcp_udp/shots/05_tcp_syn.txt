@@ -1,0 +1,23 @@
+#title: Заголовок TCP у пакеті SYN (поля TCP segment)
+$ tshark -r tcp_start.pcap -Y "tcp.flags.syn==1 && tcp.flags.ack==0" -V   (скорочено)
+Internet Protocol Version 4, Src: 10.0.0.2, Dst: 10.0.0.1
+.... 0101 = Header Length: 20 bytes (5)
+010. .... = Flags: 0x2, Don't fragment
+Time to Live: 64
+Protocol: TCP (6)
+Source Address: 10.0.0.2
+Destination Address: 10.0.0.1
+Transmission Control Protocol, Src Port: 45466, Dst Port: 5001, Seq: 0, Len: 0
+Source Port: 45466
+Destination Port: 5001
+[Completeness Flags: [ Null ]]
+Sequence Number (raw): 1214644826
+1010 .... = Header Length: 40 bytes (10)
+Flags: 0x002 (SYN)
+.... .... ..1. = Syn: Set
+[TCP Flags: ··········S·]
+Window: 64240
+Options: (20 bytes), Maximum segment size, SACK permitted, Timestamps, No-Operation (NOP), Window scale
+TCP Option - Maximum segment size: 1460 bytes
+TCP Option - SACK permitted
+TCP Option - Window scale: 10 (multiply by 1024)

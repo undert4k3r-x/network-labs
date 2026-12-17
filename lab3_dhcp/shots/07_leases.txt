@@ -1,0 +1,26 @@
+#title: Крок 7. Файл /var/lib/dhcp/dhcpd.leases на PC1
+$ cat /var/lib/dhcp/dhcpd.leases
+# The format of this file is documented in the dhcpd.leases(5) manual page.
+# This lease file was written by isc-dhcp-4.4.3-P1
+
+# authoring-byte-order entry is generated, DO NOT DELETE
+authoring-byte-order little-endian;
+
+server-duid "\000\001\000\0012\254B\326\006\031V\221\261\377";
+
+lease 10.0.0.10 {
+  starts 3 2026/12/09 16:48:25;
+  ends 3 2026/12/09 16:58:25;
+  cltt 3 2026/12/09 16:48:25;
+  binding state active;
+  next binding state free;
+  rewind binding state free;
+  hardware ethernet 82:a0:e0:de:06:c2;
+  client-hostname "vm";
+}
+
+$ sudo dhcpd (журнал сервера)
+DHCPDISCOVER from 82:a0:e0:de:06:c2 via enp3s0
+DHCPOFFER on 10.0.0.10 to 82:a0:e0:de:06:c2 (vm) via enp3s0
+DHCPREQUEST for 10.0.0.10 (10.0.0.1) from 82:a0:e0:de:06:c2 (vm) via enp3s0
+DHCPACK on 10.0.0.10 to 82:a0:e0:de:06:c2 (vm) via enp3s0
